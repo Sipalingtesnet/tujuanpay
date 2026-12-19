@@ -49,15 +49,15 @@ money and zero stored secrets:
 5. Writes `testnet-proof.json` with **public data only** (public keys, memo,
    transaction hash, explorer link) for the submission form.
 
-> **Honest status (20 Dec 2026):** the demo was run from a sandboxed VM whose
-> egress proxy stalls outbound HTTP POSTs, so the signed payment could not be
-> submitted from that machine (Friendbot funding and all Horizon reads worked;
-> `POST /transactions` timed out). The script is standard Horizon submission and
-> is expected to complete on a normal network in under a minute. Before
-> submitting, run it once, then paste the resulting tx hash from
-> `testnet-proof.json` into the DoraHacks form. Nothing here is mocked — the
-> reconciliation path is the same code the UI uses, and it is unit-tested
-> against recorded Horizon response shapes.
+> **Testnet proof (20 Dec 2026):** a real 25 XLM testnet payment into
+> a 100 XLM goal, memo `TUJUAN-GMXUULZ990`, reconciled by memo-matching
+> against Horizon: tx
+> `7d24f92a20b6fd0c540621d36ad1f3caa217df17f275bd52b2da8fa820808a01`
+> (https://stellar.expert/explorer/testnet/tx/7d24f92a20b6fd0c540621d36ad1f3caa217df17f275bd52b2da8fa820808a01).
+> Full public details in `testnet-proof.json`; re-run
+> `npm run testnet-demo` to reproduce end-to-end with fresh ephemeral
+> accounts. Nothing here is mocked — the reconciliation path is the same
+> code the UI uses, unit-tested against recorded Horizon response shapes.
 
 ## Architecture
 

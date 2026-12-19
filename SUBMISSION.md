@@ -1,65 +1,64 @@
-# DoraHacks submission checklist — Stellar Hacks: Full Orbit
+# DoraHacks submission — Stellar Hacks: Full Orbit (FINAL DRAFT)
 
 Deadline: **29 Dec 2026 20:00 UTC** (= 30 Dec 2026 03:00 WIB). Prize pool
-$10,000 in XLM, top 10 (1st $3,000 · 2nd $2,000 · 3rd $1,250 · 4th $1,000 ·
-5th $750 · 6th–10th $400). Judging: working product 30, innovation 25,
-market fit 25, code quality 20. Only work done during the hackathon counts.
+$10,000 in XLM, top 10. Judging: working product 30, innovation 25,
+market fit 25, code quality 20.
 
-## Requirements (per event page) → status
+## Status 20 Dec 2026
 
-- [x] Something that runs on Stellar (testnet is eligible) — TujuanPay
-      reconciles real testnet payments via Horizon; `npm run testnet-demo`
-      produces the verifiable tx hash (see blocker below).
-- [ ] **Public open-source repo** (GitHub/GitLab/Bitbucket) with full source
-      + README — code is ready and git-initialised locally; needs aa's
-      account to create the public repo and push. No secrets in the tree
-      (`.gitignore` covers `node_modules/`, `.env`).
-- [x] Clear run instructions — README "How to run": `npm install`,
-      `npm start`, `npm test`, `npm run testnet-demo`.
-- [ ] Contract IDs / tx hashes in the form — paste from
-      `testnet-proof.json` after one successful demo run.
-- [ ] Demo video — optional. A 60–90s screen recording of create-goal →
-      pay → verify would help the working-product score.
-- [ ] Register + submit on DoraHacks before the deadline — aa's account,
-      aa's action. Nothing has been registered or submitted yet.
-- [ ] If placed: winner KYC (ID + selfie check) and tax form (W-9/W-8BEN)
-      for the payee, within the window in the official rules. Indonesian
-      KTP acceptable per aa's standing rule — confirm on the rules page at
-      submission time.
+- [x] Runs on Stellar testnet — real payment, see tx hash below.
+- [x] Public-repo ready: LICENSE (MIT), README with run instructions,
+      `testnet-proof.json` in repo root, secret scan clean, `.gitignore`
+      covers `node_modules/`, `.env`, `*.secret`.
+- [x] Tx hash for the form (below).
+- [ ] Public repo created + pushed — needs aa's choice of GitHub account
+      (see final report; local `gh` is logged in as Sipalingtesnet, not
+      reynaldi23960).
+- [ ] Register + submit on DoraHacks — aa's account, aa's click,
+      before 29 Dec 2026 20:00 UTC. Do not wait until the last day.
+- [ ] Optional demo video 60–90s: create goal → copy SEP-7 link → verify.
+- [ ] If placed: winner KYC (Indonesian KTP) + tax form W-8BEN.
 
-## Blocker to clear before submitting
+## Copy-paste form text
 
-The build VM's egress proxy stalls outbound HTTP POSTs, so the testnet
-payment in `npm run testnet-demo` timed out at submission from that machine
-(Friendbot funding + Horizon reads succeeded; three ephemeral account pairs
-were funded, no payment landed, no secret was stored or printed).
-Fix: run `npm run testnet-demo` once from any normal network (aa's phone
-hotspot laptop, a free cloud shell, or Rise retrying if the proxy clears).
-It prints the tx hash and writes `testnet-proof.json`. Then update the
-"Honest status" note in README.md with the hash and remove the caveat.
+**Project name:**
+TujuanPay — goal jars on Stellar
 
-## Draft form text
+**One-liner:**
+Savings goals your family can fund from anywhere: SEP-7 payment requests
+on Stellar, reconciled on-chain by memo — no custodian, no screenshots
+of transfers.
 
-**Project name:** TujuanPay — goal jars on Stellar
+**Description:**
+Indonesian migrant workers send money home for named purposes — school
+fees, Lebaran travel, a motorbike deposit — but the family has no shared,
+trustworthy view of "how close are we?" TujuanPay turns a Stellar address
+into a goal jar: each goal gets a memo code and a `web+stellar:pay` link
+anyone can pay from a Stellar wallet. The app then scans Horizon for
+native payments carrying that memo and updates progress automatically.
+Amounts are stroop-exact (BigInt, never floats), addresses are
+StrKey-checksum-validated, reconciliation is idempotent by tx hash, and
+the server never touches a secret key — verification is read-only public
+chain data. Demo runs on testnet; the same code path works on mainnet by
+pointing Horizon at the public network.
 
-**One-liner:** Savings goals your family can fund from anywhere: SEP-7
-payment requests on Stellar, reconciled on-chain by memo — no custodian,
-no screenshots of transfers.
-
-**Description:** Indonesian migrant workers send money home for named
-purposes — school fees, Lebaran travel, a motorbike deposit — but the
-family has no shared, trustworthy view of "how close are we?" TujuanPay
-turns a Stellar address into a goal jar: each goal gets a memo code and a
-`web+stellar:pay` link anyone can pay from a Stellar wallet. The app then
-scans Horizon for native payments carrying that memo and updates progress
-automatically. Amounts are stroop-exact (BigInt, never floats), addresses
-are StrKey-checksum-validated, reconciliation is idempotent by tx hash,
-and the server never touches a secret key — verification is read-only
-public chain data. Demo runs on testnet; the same code path works on
-mainnet by pointing Horizon at the public network.
-
-**Tech:** Node.js (built-ins only for the app), vanilla JS UI,
+**Tech stack:**
+Node.js (built-ins only for the app), vanilla JS UI,
 @stellar/stellar-sdk for the testnet proof script, Horizon API, SEP-0007.
 
-**Links to fill in:** public repo URL · testnet tx hash (from
-`testnet-proof.json`) · optional demo video.
+**How to run:**
+`npm install` · `npm start` (http://localhost:8787) · `npm test`
+(7 unit tests) · `npm run testnet-demo` (end-to-end testnet proof)
+
+**Testnet transaction hash:**
+7d24f92a20b6fd0c540621d36ad1f3caa217df17f275bd52b2da8fa820808a01
+
+**Explorer:**
+https://stellar.expert/explorer/testnet/tx/7d24f92a20b6fd0c540621d36ad1f3caa217df17f275bd52b2da8fa820808a01
+
+**Proof details:** 25 XLM paid into a 100 XLM goal
+("School fees for Nadia — semester 2"), memo `TUJUAN-GMXUULZ990`,
+ledger 6337439. Public details in `testnet-proof.json` in the repo.
+
+**GitHub repo URL:** (fill after push)
+**Demo video URL:** (optional, fill if recorded)

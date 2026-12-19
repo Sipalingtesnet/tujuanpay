@@ -1,0 +1,11 @@
+{
+  "network": "stellar-testnet",
+  "goalTitle": "School fees for Nadia — semester 2",
+  "memo": "TUJUAN-GMXUULZ990",
+  "destination": "GBSF3O6FOYP6XNQ7VCDFZJ6QGTSYMIN7E5AU467WYTZGBWJVXQA4AP6V",
+  "sender": "GB5EMUUD67KRV6I6PM24H3LBX6LYK4TWNI2IM2X6BXJ4T3VGVMVOXFDG",
+  "amountXlm": "25",
+  "txHash": "7d24f92a20b6fd0c540621d36ad1f3caa217df17f275bd52b2da8fa820808a01",
+  "explorer": "https://stellar.expert/explorer/testnet/tx/7d24f92a20b6fd0c540621d36ad1f3caa217df17f275bd52b2da8fa820808a01",
+  "note": "Ephemeral testnet accounts; secret keys were generated in memory, never stored or printed."
+}
