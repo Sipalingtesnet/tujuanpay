@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; --accent:#0b7285; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; line-height: 1.5; }
+h1 { margin-bottom: 4px; } .tag { margin-top: 0; opacity: .85; }
+.net { font-size: .9em; opacity: .75; }
+.card, .goal { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 12px; padding: 16px; margin: 16px 0; }
+label { display: block; margin: 10px 0; font-size: .95em; }
+input { width: 100%; padding: 9px; margin-top: 4px; border-radius: 8px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); background: transparent; color: inherit; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+button { background: var(--accent); color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.bar { height: 14px; border-radius: 7px; background: color-mix(in srgb, currentColor 15%, transparent); overflow: hidden; }
+.bar > div { height: 100%; background: var(--accent); transition: width .4s; }
+.meta { font-size: .9em; opacity: .85; } .err { color: #c92a2a; min-height: 1em; }
+code { word-break: break-all; } .hint { font-size: .9em; opacity: .75; }
+.uri { font-size: .82em; background: color-mix(in srgb, currentColor 8%, transparent); padding: 8px; border-radius: 8px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }

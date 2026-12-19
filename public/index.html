@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TujuanPay — goal jars on Stellar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>TujuanPay</h1>
+  <p class="tag">Savings goals your family can fund from anywhere — payment requests on Stellar, reconciled on-chain by memo.</p>
+  <p class="net">Demo network: <strong>Stellar testnet</strong> · verification is read-only · no keys, no real money</p>
+</header>
+
+<section class="card">
+  <h2>New goal</h2>
+  <form id="create">
+    <label>Title <input name="title" required placeholder="e.g. School fees for Nadia — semester 2"></label>
+    <label>Destination Stellar address (G…)
+      <input name="destination" required pattern="G[A-Z2-7]{55}" placeholder="G…" autocomplete="off">
+    </label>
+    <div class="row">
+      <label>Target (XLM) <input name="targetXlm" required inputmode="decimal" placeholder="250"></label>
+      <label>Deadline <input name="deadline" type="date"></label>
+    </div>
+    <button type="submit">Create goal + payment request</button>
+    <p class="hint">No testnet address handy? Run <code>npm run testnet-demo</code> — it creates ephemeral testnet accounts, funds them via Friendbot, pays a goal, and prints the transaction hash.</p>
+    <p class="err" id="err"></p>
+  </form>
+</section>
+
+<section>
+  <h2>Goals</h2>
+  <div id="goals"><p class="hint">No goals yet. Create one above.</p></div>
+</section>
+
+<footer>
+  <p>How it works: each goal gets a memo code (e.g. <code>TUJUAN-…</code>) and a SEP-0007
+  <code>web+stellar:pay</code> link. Anyone can pay it from a Stellar wallet; “Verify on testnet”
+  scans Horizon for native payments to the destination carrying that memo and updates progress.
+  Amounts are tracked in stroops — exact to 7 decimals, never floats.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

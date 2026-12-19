@@ -1,0 +1,25 @@
+{
+  "name": "tujuanpay",
+  "version": "0.1.0",
+  "description": "Goal-based savings payment requests on Stellar, reconciled on-chain by memo",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "testnet-demo": "node scripts/testnet-demo.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
